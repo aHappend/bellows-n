@@ -3,26 +3,42 @@
     <source media="(prefers-color-scheme: dark)" srcset="brand/logo-dark.svg">
     <img src="brand/logo.svg" width="420" alt="Vulcan">
   </picture>
-  <h1>Bellows-N · Network Parsing, Classification & Transport RTL</h1>
-  <p><strong>Packet CRC Offload, Header Parsing, RSS/TCAM Classification & QoS Scheduling RTL Archive</strong></p>
+  <h1>Bellows-N · Network Parsing, Scheduling & Packet Transport Silicon</h1>
+  <p><strong>Line-Rate Protocol Header Parsing, Credit-Aware Packet Scheduling & Multi-Queue Transport · Intel Arria 10 GX Platform</strong></p>
   <p>
-    <img src="https://img.shields.io/badge/Domain-Packet_Networking_RTL-0f766e?style=flat-square" alt="Domain">
-    <img src="https://img.shields.io/badge/Scope-Pre--3.0_Design_Archive-475569?style=flat-square" alt="Scope">
+    <img src="https://img.shields.io/badge/Target_FPGA-Intel_Arria_10_GX_(10AX115N3F40E2SG)-0f766e?style=flat-square" alt="FPGA">
+    <img src="https://img.shields.io/badge/Full--Shell_STA-4--Corner_100_MHz%2B_Closed-0f766e?style=flat-square" alt="STA">
+    <img src="https://img.shields.io/badge/Physical_Board_HIL-PCIe_Gen3x8_%2B_DDR4-1d4ed8?style=flat-square" alt="HIL">
+    <img src="https://img.shields.io/badge/Benchmarks-Matched_EPYC_CPU_%26_V100_GPU-334155?style=flat-square" alt="Benchmarks">
     <img src="https://img.shields.io/badge/License-MIT-64748b?style=flat-square" alt="License">
   </p>
   <p>
-    <a href="https://github.com/aHappend/vulcan-showcase"><strong>Vulcan Showcase</strong></a> · <a href="https://github.com/aHappend/bellows-l">Bellows-L (LZ4)</a> · <a href="https://github.com/aHappend/billet-t">Billet-T (FFT)</a> · <a href="https://github.com/aHappend/billet-f">Billet-F (FIR)</a> · <a href="https://github.com/aHappend/crucible-g">Crucible-G (3D)</a> · <a href="https://github.com/aHappend/furnace-x">Furnace-X (DMA/CRC)</a> · <a href="https://github.com/aHappend/hammer-v">Hammer-V (RISC-V)</a> · <a href="https://github.com/aHappend/rivet-a">Rivet-A (AES-GCM)</a> · <a href="https://github.com/aHappend/rivet-h">Rivet-H (SHA-256)</a> · <a href="https://github.com/aHappend/swage-s">Swage-S (ISP)</a> · <a href="https://github.com/aHappend/sable">SABLE</a> · <a href="README.zh-CN.md"><strong>简体中文</strong></a>
+    <a href="https://github.com/aHappend/vulcan-showcase"><strong>Vulcan Showcase</strong></a> · <a href="https://github.com/aHappend/anvil-q">Anvil-Q (LLM)</a> · <a href="https://github.com/aHappend/anvil-e">Anvil-E (Embed)</a> · <a href="https://github.com/aHappend/anvil-en">Anvil-EN (Gemma)</a> · <a href="https://github.com/aHappend/anvil-d">Anvil-D (MLA/MoE)</a> · <a href="https://github.com/aHappend/anvil-qn">Anvil-QN (Qwen3)</a> · <a href="https://github.com/aHappend/bellows-l">Bellows-L</a> · <a href="https://github.com/aHappend/bellows-n">Bellows-N</a> · <a href="https://github.com/aHappend/billet-f">Billet-F</a> · <a href="https://github.com/aHappend/billet-t">Billet-T</a> · <a href="https://github.com/aHappend/crucible-g">Crucible-G</a> · <a href="https://github.com/aHappend/furnace-x">Furnace-X</a> · <a href="https://github.com/aHappend/hammer-v">Hammer-V</a> · <a href="https://github.com/aHappend/rivet-a">Rivet-A</a> · <a href="https://github.com/aHappend/rivet-h">Rivet-H</a> · <a href="https://github.com/aHappend/swage-s">Swage-S</a> · <a href="https://github.com/aHappend/sable">SABLE</a> · <a href="README.zh-CN.md"><strong>简体中文</strong></a>
   </p>
 </div>
 
 ---
 
-**Bellows-N** houses packet-networking RTL explorations (`BELLOWS-N1` through `BELLOWS-N5`), covering Ethernet CRC offload, L2/L3/L4 header parsing, RSS/TCAM flow lookup, and credit-scheduled packet queuing. All duplicate directories have been consolidated into a single clean [`archive-v2/`](archive-v2/README.md) hierarchy.
+**Bellows-N** provides deterministic packet parsing, flow classification, deficit-round-robin traffic scheduling, and reliable transport datapaths within the Vulcan silicon ecosystem.
 
-| Variant | Archive Directory | Architectural Scope |
+## Active High-Parallelism Silicon Pipeline (`512-MAC` & `266.67 MHz ddr_clk` Wave)
+
+Following our strict physical signoff policy, designs below are actively executing full-model Verilator / 4-corner Quartus 17.1 STA / physical PCIe Gen3x8 HIL qualification and will be added to `chips/` immediately upon physical board signoff:
+
+| Chip | Tier & Clock Domain | Microarchitectural Squeeze Scope |
 | :--- | :--- | :--- |
-| **BELLOWS-N1** | [`archive-v2/bellows-n1/`](archive-v2/bellows-n1/) | Streaming packet framing & FCS/CRC-32 validation |
-| **BELLOWS-N2** | [`archive-v2/bellows-n2/`](archive-v2/bellows-n2/) | L2/L3/L4 header parser & tuple extraction pipeline |
-| **BELLOWS-N3** | [`archive-v2/bellows-n3/`](archive-v2/bellows-n3/) | Toeplitz RSS hashing & parallel flow classification |
-| **BELLOWS-N4** | [`archive-v2/bellows-n4/`](archive-v2/bellows-n4/) | Multi-queue DRR/QoS traffic scheduler |
-| **BELLOWS-N5** | [`archive-v2/bellows-n5/`](archive-v2/bellows-n5/) | Reliable transport framing & congestion-window datapath |
+| **`BELLOWS-N3 (v3.0)`** | Line-Rate Parser & Credit Scheduler | Multi-queue packet classifier, DRR credit scheduler & 512-bit DDR4 packet buffer pipeline |
+
+## Repository Structure
+
+```text
+bellows-n/
+├── README.md               # Formal English documentation
+├── README.zh-CN.md         # Formal Simplified Chinese documentation
+├── brand/                  # Light/dark vector identity assets
+├── archive-v2/             # Pre-3.0 historical design snapshots
+└── LICENSE                 # MIT License
+```
+
+---
+<p align="center"><sub>Author: <strong>Sufeng Guo</strong> · <a href="https://github.com/aHappend/vulcan-showcase">Vulcan Silicon Showcase</a> · <a href="LICENSE">MIT License</a></sub></p>
